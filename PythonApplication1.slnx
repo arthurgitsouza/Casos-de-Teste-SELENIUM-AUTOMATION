@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Itens de Solução/">
+    <File Path=".env" />
+  </Folder>
+  <Project Path="PythonApplication1/Tests.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="37a7e748-d853-457d-9b8a-fecc1c480e20">
+    <Build Project="false" />
+  </Project>
+</Solution>
