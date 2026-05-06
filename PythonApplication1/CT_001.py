@@ -1,5 +1,6 @@
 import unittest
 import os
+import time
 from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -46,27 +47,29 @@ class TestLoginWorldTennis(unittest.TestCase):
         except:
             pass
 
-        # Passo 1: clicar em "Faça login ou cadastre-se"
+        # clicar em "Faça login ou cadastre-se"
         wait.until(EC.element_to_be_clickable(
             (By.XPATH, "//a[contains(@href, '/customer/account/login')]")
         )).click()
 
         
-        # Passo 2: preencher e-mail
+        # preencher e-mail
         wait.until(EC.visibility_of_element_located(
             (By.ID, "email")
         )).send_keys(email)
 
-        # Passo 3: preencher senha
+        # preencher senha
         driver.find_element(By.ID, "pass").send_keys(senha)
+        time.sleep(1)
 
-        # Passo 4: clicar em Entrar
+        #  clicar em Entrar
         driver.find_element(By.ID, "login-form").submit()
 
 
 
 
     def tearDown(self):
+        time.sleep(10)
         self.driver.quit()
 
 if __name__ == "__main__":
