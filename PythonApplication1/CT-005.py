@@ -23,7 +23,7 @@ class TestLogoutWorldTennis(unittest.TestCase):
         self.fechar_popups()
         self.realizar_login()
 
-    # ✅ Fechar pop-ups iniciais
+    # Fechar pop-ups iniciais
     def fechar_popups(self):
         driver = self.driver
         wait = self.wait
@@ -49,7 +49,7 @@ class TestLogoutWorldTennis(unittest.TestCase):
         except:
             pass
 
-    # ✅ Fechar popup “Mude sua senha” (OBRIGATÓRIO)
+    #  Fechar popup “Mude sua senha” (OBRIGATÓRIO)
     def fechar_popup_mude_sua_senha(self):
         wait = self.wait
 
@@ -64,7 +64,7 @@ class TestLogoutWorldTennis(unittest.TestCase):
         except:
             pass
 
-    # ✅ Login (reutilizado do CT-001)
+    #  Login (reutilizado do CT-001)
     def realizar_login(self):
         driver = self.driver
         wait = self.wait
@@ -87,7 +87,7 @@ class TestLogoutWorldTennis(unittest.TestCase):
 
         time.sleep(3)
 
-        # ✅ Tratamento crítico do modal
+        #  Tratamento
         self.fechar_popup_mude_sua_senha()
 
     
@@ -96,7 +96,7 @@ class TestLogoutWorldTennis(unittest.TestCase):
         driver = self.driver
         wait = self.wait
 
-        # ✅ Clicar em "Sair"
+        #  Clicar em "Sair"
         botao_sair = wait.until(
             EC.element_to_be_clickable(
                 (By.XPATH, "//a[contains(@href,'/customer/account/logout')]")
@@ -106,7 +106,7 @@ class TestLogoutWorldTennis(unittest.TestCase):
 
         time.sleep(3)
 
-        # ✅ Fechar popup "Mude sua senha" se reaparecer
+        #  Fechar popup "Mude sua senha" se reaparecer
         try:
             botao_ok = wait.until(
                 EC.element_to_be_clickable(
@@ -118,8 +118,8 @@ class TestLogoutWorldTennis(unittest.TestCase):
         except:
             pass
 
-        # ✅ VALIDAÇÃO REAL DE LOGOUT:
-        # O botão "Sair" NÃO deve mais existir
+        #  VALIDAÇÃO REAL DE LOGOUT:
+        # O botão "Sair" n deve mais existir
         botoes_sair = driver.find_elements(
             By.XPATH, "//a[contains(@href,'/customer/account/logout')]"
         )

@@ -18,7 +18,7 @@ class TestValidarProdutoCarrinhoWorldTennis(unittest.TestCase):
 
         self.fechar_popups()
 
-    # ✅ Função padrão (igual aos CTs anteriores)
+    # Função padrão (igual aos CTs anteriores)
     def fechar_popups(self):
         driver = self.driver
         wait = self.wait
@@ -86,10 +86,10 @@ class TestValidarProdutoCarrinhoWorldTennis(unittest.TestCase):
         driver = self.driver
         wait = self.wait
 
-        # ✅ Pré-condição: produto no carrinho
+        # Pré-condição: produto no carrinho
         self.adicionar_produto_ao_carrinho()
 
-        # ✅ O minicarrinho JÁ está aberto automaticamente
+        #  O minicarrinho JÁ está aberto automaticamente
         item = wait.until(
             EC.visibility_of_element_located(
                 (By.CSS_SELECTOR, ".minicart-wrapper .item")
@@ -97,21 +97,21 @@ class TestValidarProdutoCarrinhoWorldTennis(unittest.TestCase):
         )
         self.assertTrue(item.is_displayed())
 
-        # 🔴 PASSO NOVO — clicar na lixeira
+        # PASSO NOVO — clicar na lixeira
         botao_lixeira = item.find_element(
             By.CSS_SELECTOR, "a.remove img[alt='Trash Bin Icon']"
         )
         botao_lixeira.click()
 
-        # ✅ Tratar o ALERT JavaScript
+        #  Tratar o ALERT JavaScript
         wait.until(EC.alert_is_present())
         alert = driver.switch_to.alert
         alert.accept()
 
-        # ✅ Aguardar atualização do carrinho
+        # Aguardar atualização do carrinho
         time.sleep(3)
 
-        # ✅ Validar que o carrinho ficou vazio
+        # Validar que o carrinho ficou vazio
         
         contador = wait.until(
             EC.visibility_of_element_located(

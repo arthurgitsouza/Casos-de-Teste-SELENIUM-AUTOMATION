@@ -16,10 +16,10 @@ class TestBuscarProdutoWorldTennis(unittest.TestCase):
         self.driver.get("https://www.wtennis.com.br")
         self.wait = WebDriverWait(self.driver, 15)
 
-        # ✅ Fecha pop-ups iniciais (mesma lógica do CT-001)
+        # Fecha pop-ups iniciais (mesma lógica do CT-001)
         self.fechar_popups()
 
-    # ✅ Função reutilizada do CT-001 (SEM ALTERAR A LÓGICA)
+    # Função reutilizada do CT-001 
     def fechar_popups(self):
         driver = self.driver
         wait = self.wait
@@ -34,7 +34,7 @@ class TestBuscarProdutoWorldTennis(unittest.TestCase):
         except:
             pass
 
-        # Banner de cookies (clique via JS, igual ao CT-001)
+        # Banner de cookies 
         try:
             cookie_btn = wait.until(
                 EC.presence_of_element_located(
@@ -49,26 +49,26 @@ class TestBuscarProdutoWorldTennis(unittest.TestCase):
         driver = self.driver
         wait = self.wait
 
-        # Passo 1: localizar barra de busca
+        # localizar barra de busca
         campo_busca = wait.until(
             EC.visibility_of_element_located((By.ID, "search"))
         )
 
-        # Passo 2: digitar produto
+        # digitar produto
         campo_busca.send_keys("Tênis Vans")
 
-        # Passo 3: submeter busca
+        # submeter busca
         campo_busca.submit()
 
-        # ✅ Fecha pop-ups que podem reaparecer após a busca
+        # Fecha pop-ups que podem reaparecer após a busca
         self.fechar_popups()
 
-        # ✅ Validação correta (URL SEO)
+        # Validação correta (URL SEO)
         self.assertTrue(
             "tenis" in driver.current_url.lower()
         )
 
-        # ✅ Validação principal: produtos exibidos
+        # Validação principal: produtos exibidos
         produtos = wait.until(
             EC.presence_of_all_elements_located((By.CLASS_NAME, "item"))
         )
